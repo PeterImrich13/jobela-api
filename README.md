@@ -15,7 +15,7 @@ Its purpose is both practical and educational: to simulate a real-world backend 
 ### Backend
 
 * Java 21
-* Spring Boot
+* Spring Boot 3
 * Spring Web
 * Spring Data JPA
 * Spring Validation
@@ -63,6 +63,15 @@ Its purpose is both practical and educational: to simulate a real-world backend 
 * Candidate personal information
 * Candidate-related submodules
 
+#### Authentication & Security
+
+* JWT-based authentication
+* Stateless Spring Security configuration
+* Role-based access control
+* Custom authentication entry point
+* Custom access denied handler
+* Protected endpoints for candidates, employers and admins
+
 #### Candidate Submodules
 
 * Skills
@@ -74,6 +83,31 @@ Its purpose is both practical and educational: to simulate a real-world backend 
 * Preferences
 * Work Authorization
 * Location Preferences
+
+#### Candidate Public Profiles
+
+* Employer/admin access to public candidate profiles
+* Pagination and sorting
+* Filtering by:
+    - country
+    - city
+    - search keyword
+    - skill
+    - language
+    - open-to-work status
+    - target position
+    - language level
+    - work authorization
+    - sponsorship requirement
+
+#### Employer Module
+
+* Employer profile creation
+* Employer profile retrieval
+* Employer update and deletion
+* Admin access to paginated employer list
+* Role-based ownership checks
+
 
 #### Architecture & Backend Features
 
@@ -97,7 +131,6 @@ Its purpose is both practical and educational: to simulate a real-world backend 
 
 ### In Progress
 
-* Security and authentication
 * Swagger/OpenAPI improvements
 * Extended integration testing
 * Testcontainers setup refinement
@@ -106,7 +139,6 @@ Its purpose is both practical and educational: to simulate a real-world backend 
 
 ### Planned
 
-* Employer module
 * Job offer module
 * Job application module
 * Filtering and search improvements
@@ -256,8 +288,8 @@ Swagger/OpenAPI documentation is available locally after running the application
 * [x] Exception handling
 * [x] Unit testing
 * [x] Integration testing
-* [ ] Security and authentication
-* [ ] Employer module
+* [x] Security and authentication
+* [x] Employer module
 * [ ] Job offer module
 * [ ] Job application module
 * [ ] Deployment
