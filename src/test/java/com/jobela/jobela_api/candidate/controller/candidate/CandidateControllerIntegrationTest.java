@@ -46,7 +46,7 @@ public class CandidateControllerIntegrationTest extends IntegrationTestBase {
         var request = new CreateCandidateRequest(
                 null, null, "Peter", "Imrich", Gender.MALE, null, "Zurich",
                 "Switzerland", "Slovak", LocalDate.of(1989,10, 25),
-                "Koch", "Motivierte Koch", null);
+                "Koch", "Motivierte Koch", null, null);
 
         mockMvc.perform(post("/api/v1/candidates/user/{userId}", user.getId())
                         .header("Authorization", token)
@@ -135,7 +135,7 @@ public class CandidateControllerIntegrationTest extends IntegrationTestBase {
 
         var request = new UpdateCandidateRequest(null, null, "Peter", "Imrich",
                 null, null, "Zurich", null, null, null,
-                "New headline", null, null, null);
+                "New headline", null, null, null, null);
 
         mockMvc.perform(patch("/api/v1/candidates/{candidateId}", candidate.getId())
                         .header("Authorization", token)

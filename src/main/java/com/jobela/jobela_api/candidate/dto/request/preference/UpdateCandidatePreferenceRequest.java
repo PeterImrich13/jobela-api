@@ -1,8 +1,7 @@
 package com.jobela.jobela_api.candidate.dto.request.preference;
 
 import com.jobela.jobela_api.common.enums.CandidateTargetPosition;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import com.jobela.jobela_api.common.enums.Currency;
 
 import java.time.LocalDate;
 
@@ -13,8 +12,7 @@ public record UpdateCandidatePreferenceRequest(
 
         Integer desiredSalaryMax,
 
-        @Size(max = 10, message = "Salary currency cannot be longer than 10 characters")
-        String salaryCurrency,
+        Currency salaryCurrency,
 
         Boolean openToWork,
 

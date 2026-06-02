@@ -1,5 +1,6 @@
 package com.jobela.jobela_api.candidate.dto.request.candidate;
 
+import com.jobela.jobela_api.common.enums.EducationLevel;
 import com.jobela.jobela_api.common.enums.Gender;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Past;
@@ -47,6 +48,8 @@ public record CreateCandidateRequest(
         String summary,
 
         @Size(max = 500)
-        String profilePhotoUrl
+        String profilePhotoUrl,
+
+        EducationLevel highestEducationLevel
 ) {
 }

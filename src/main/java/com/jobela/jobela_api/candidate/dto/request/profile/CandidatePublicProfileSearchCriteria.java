@@ -1,8 +1,8 @@
 package com.jobela.jobela_api.candidate.dto.request.profile;
 
-import com.jobela.jobela_api.common.enums.AuthorizationType;
-import com.jobela.jobela_api.common.enums.CandidateTargetPosition;
-import com.jobela.jobela_api.common.enums.LanguageLevel;
+import com.jobela.jobela_api.common.enums.*;
+
+import java.time.LocalDate;
 
 public record CandidatePublicProfileSearchCriteria(
         String country,
@@ -14,6 +14,19 @@ public record CandidatePublicProfileSearchCriteria(
         CandidateTargetPosition targetPosition,
         LanguageLevel level,
         AuthorizationType authorizationType,
-        Boolean sponsorshipRequired
+        Boolean sponsorshipRequired,
+        Integer minAge,
+        Integer maxAge,
+        String region,
+        Boolean currentlyStudying,
+        EducationLevel highestEducationLevel,
+        Integer minYearsOfExperience,
+        EducationType educationType,
+        String fieldOfStudy,
+        String degree,
+        Integer desiredSalaryMin,
+        Integer desiredSalaryMax,
+        Currency salaryCurrency,
+        LocalDate availabilityDate
 ) {
 }

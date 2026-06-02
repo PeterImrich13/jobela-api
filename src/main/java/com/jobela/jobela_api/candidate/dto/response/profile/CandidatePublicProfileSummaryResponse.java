@@ -1,6 +1,7 @@
 package com.jobela.jobela_api.candidate.dto.response.profile;
 
 import com.jobela.jobela_api.common.enums.CandidateTargetPosition;
+import com.jobela.jobela_api.common.enums.EducationLevel;
 
 public record CandidatePublicProfileSummaryResponse(
         Long candidateId,
@@ -19,6 +20,8 @@ public record CandidatePublicProfileSummaryResponse(
 
         Boolean openToWork,
 
-        String profilePhotoUrl
+        String profilePhotoUrl,
+
+        EducationLevel highestEducationLevel
 ) {
 }

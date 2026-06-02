@@ -9,6 +9,7 @@ import com.jobela.jobela_api.candidate.dto.response.preference.CandidatePreferen
 import com.jobela.jobela_api.candidate.dto.response.skill.CandidateSkillResponse;
 import com.jobela.jobela_api.candidate.dto.response.workauthorization.CandidateWorkAuthorizationResponse;
 import com.jobela.jobela_api.candidate.dto.response.workexperience.CandidateWorkExperienceResponse;
+import com.jobela.jobela_api.common.enums.EducationLevel;
 import com.jobela.jobela_api.common.enums.Gender;
 
 import java.util.List;
@@ -29,6 +30,7 @@ public record CandidatePublicProfileResponse(
         String headline,
         String summary,
         String profilePhotoUrl,
+        EducationLevel highestEducationLevel,
 
         CandidatePreferenceResponse preference,
         List<CandidateWorkExperienceResponse> workExperiences,

@@ -1,6 +1,5 @@
 package com.jobela.jobela_api.candidate.service.preference;
 
-
 import com.jobela.jobela_api.candidate.dto.request.preference.CreateCandidatePreferenceRequest;
 import com.jobela.jobela_api.candidate.dto.request.preference.UpdateCandidatePreferenceRequest;
 import com.jobela.jobela_api.candidate.dto.response.preference.CandidatePreferenceResponse;
@@ -35,7 +34,6 @@ public class CandidatePreferenceServiceImpl implements CandidatePreferenceServic
         var candidate = getCandidateOrThrow(candidateId);
 
         validateExistingPreference(candidateId);
-        validateSalaryCurrency(request.salaryCurrency());
         validateSalaryRange(request.desiredSalaryMin(), request.desiredSalaryMax());
 
         var preference = candidatePreferenceMapper.toEntity(request);
@@ -76,7 +74,6 @@ public class CandidatePreferenceServiceImpl implements CandidatePreferenceServic
                 ? request.salaryCurrency() : preference.getSalaryCurrency();
 
         validateSalaryRange(finalDesiredSalaryMin, finalDesiredSalaryMax);
-        validateSalaryCurrency(finalSalaryCurrency);
 
         candidatePreferenceMapper.updateEntity(request, preference);
 
@@ -119,11 +116,6 @@ public class CandidatePreferenceServiceImpl implements CandidatePreferenceServic
         }
     }
 
-    private void validateSalaryCurrency(String salaryCurrency) {
-        if (salaryCurrency != null && salaryCurrency.isBlank()) {
-            throw new BadRequestException("Salary currency cannot be blank");
-        }
-    }
 
     private void validateSalaryRange(Integer desiredSalaryMin, Integer desiredSalaryMax) {
         if (desiredSalaryMin != null && desiredSalaryMax != null && desiredSalaryMax < desiredSalaryMin) {
