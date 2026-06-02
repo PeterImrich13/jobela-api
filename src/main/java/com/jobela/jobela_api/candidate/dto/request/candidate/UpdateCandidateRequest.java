@@ -1,5 +1,6 @@
 package com.jobela.jobela_api.candidate.dto.request.candidate;
 
+import com.jobela.jobela_api.common.enums.EducationLevel;
 import com.jobela.jobela_api.common.enums.Gender;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Size;
@@ -46,6 +47,8 @@ public record UpdateCandidateRequest(
         @Size(max = 500)
         String profilePhotoUrl,
 
-        Boolean profileVisible
+        Boolean profileVisible,
+
+        EducationLevel highestEducationLevel
 ) {
 }

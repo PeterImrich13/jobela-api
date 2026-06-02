@@ -23,6 +23,7 @@ public interface CandidateMapper {
     @Mapping(target = "candidateDocuments", ignore = true)
     @Mapping(target = "candidateLocationPreferences", ignore = true)
     @Mapping(target = "candidateWorkAuthorizations", ignore = true)
+    @Mapping(target = "candidateProfileMetrics", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
 
@@ -55,6 +56,7 @@ public interface CandidateMapper {
     @Mapping(target = "candidateDocuments", ignore = true)
     @Mapping(target = "candidateLocationPreferences", ignore = true)
     @Mapping(target = "candidateWorkAuthorizations", ignore = true)
+    @Mapping(target = "candidateProfileMetrics", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
 

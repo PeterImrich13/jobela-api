@@ -1,5 +1,6 @@
 package com.jobela.jobela_api.candidate.entity;
 
+import com.jobela.jobela_api.common.enums.EducationLevel;
 import com.jobela.jobela_api.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
@@ -72,6 +73,10 @@ public class Candidate {
     @Builder.Default
     private boolean profileVisible = true;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "highest_education_level", length = 30)
+    private EducationLevel highestEducationLevel;
+
     @OneToOne(mappedBy = "candidate", cascade = CascadeType.ALL, orphanRemoval = true)
     private CandidatePreference candidatePreference;
 
@@ -106,6 +111,9 @@ public class Candidate {
     @OneToMany(mappedBy = "candidate", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<CandidateWorkAuthorization> candidateWorkAuthorizations = new ArrayList<>();
+
+    @OneToOne(mappedBy = "candidate", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    private CandidateProfileMetrics candidateProfileMetrics;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;

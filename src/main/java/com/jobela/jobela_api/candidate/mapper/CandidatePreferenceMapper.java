@@ -12,7 +12,6 @@ public interface CandidatePreferenceMapper {
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "candidate", ignore = true)
-    @Mapping(target = "salaryCurrency", source = "salaryCurrency", qualifiedByName = "clean")
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
     CandidatePreference toEntity(CreateCandidatePreferenceRequest request);
@@ -23,7 +22,6 @@ public interface CandidatePreferenceMapper {
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "candidate", ignore = true)
-    @Mapping(target = "salaryCurrency", source = "salaryCurrency", qualifiedByName = "clean")
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
     void updateEntity(UpdateCandidatePreferenceRequest request, @MappingTarget CandidatePreference candidatePreference);

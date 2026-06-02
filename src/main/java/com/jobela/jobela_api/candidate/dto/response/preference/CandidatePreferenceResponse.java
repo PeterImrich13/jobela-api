@@ -1,6 +1,7 @@
 package com.jobela.jobela_api.candidate.dto.response.preference;
 
 import com.jobela.jobela_api.common.enums.CandidateTargetPosition;
+import com.jobela.jobela_api.common.enums.Currency;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -16,7 +17,7 @@ public record CandidatePreferenceResponse(
 
         Integer desiredSalaryMax,
 
-        String salaryCurrency,
+        Currency salaryCurrency,
 
         Boolean openToWork,
 

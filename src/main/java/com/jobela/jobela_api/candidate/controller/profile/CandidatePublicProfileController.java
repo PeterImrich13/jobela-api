@@ -4,17 +4,17 @@ import com.jobela.jobela_api.candidate.dto.request.profile.CandidatePublicProfil
 import com.jobela.jobela_api.candidate.dto.response.profile.CandidatePublicProfileResponse;
 import com.jobela.jobela_api.candidate.dto.response.profile.CandidatePublicProfileSummaryResponse;
 import com.jobela.jobela_api.candidate.service.profile.CandidatePublicProfileService;
-import com.jobela.jobela_api.common.enums.AuthorizationType;
-import com.jobela.jobela_api.common.enums.CandidateTargetPosition;
-import com.jobela.jobela_api.common.enums.LanguageLevel;
+import com.jobela.jobela_api.common.enums.*;
+import com.jobela.jobela_api.common.pagination.PagedResponse;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDate;
 
 @RestController
 @RequestMapping("/api/v1/candidates/public")
@@ -35,7 +35,7 @@ public class CandidatePublicProfileController {
 
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYER')")
-    public ResponseEntity<Page<CandidatePublicProfileSummaryResponse>> getAllCandidatePublicProfiles(
+    public ResponseEntity<PagedResponse<CandidatePublicProfileSummaryResponse>> getAllCandidatePublicProfiles(
             @RequestParam(required = false) String country,
             @RequestParam(required = false) String city,
             @RequestParam(required = false) String search,
@@ -46,16 +46,31 @@ public class CandidatePublicProfileController {
             @RequestParam(required = false) LanguageLevel level,
             @RequestParam(required = false) AuthorizationType authorizationType,
             @RequestParam(required = false) Boolean sponsorshipRequired,
+            @RequestParam(required = false) Integer minAge,
+            @RequestParam(required = false) Integer maxAge,
+            @RequestParam(required = false) String region,
+            @RequestParam(required = false) Boolean currentlyStudying,
+            @RequestParam(required = false) EducationLevel highestEducationLevel,
+            @RequestParam(required = false) Integer minYearsOfExperience,
+            @RequestParam(required = false) EducationType educationType,
+            @RequestParam(required = false) String fieldOfStudy,
+            @RequestParam(required = false) String degree,
+            @RequestParam(required = false) Integer desiredSalaryMin,
+            @RequestParam(required = false) Integer desiredSalaryMax,
+            @RequestParam(required = false) Currency salaryCurrency,
+            @RequestParam(required = false) LocalDate availabilityDate,
             @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
             Pageable pageable
     ) {
 
         var criteria = new CandidatePublicProfileSearchCriteria(
                 country, city, search, skill, language, openToWork, targetPosition, level,
-                authorizationType, sponsorshipRequired);
+                authorizationType, sponsorshipRequired, minAge, maxAge, region, currentlyStudying, highestEducationLevel,
+                minYearsOfExperience, educationType, fieldOfStudy, degree, desiredSalaryMin,
+                desiredSalaryMax, salaryCurrency, availabilityDate);
 
         var response = candidatePublicProfileService.getAllCandidatePublicProfiles(criteria, pageable);
 
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(PagedResponse.from(response));
     }
 }

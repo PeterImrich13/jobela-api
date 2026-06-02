@@ -1,6 +1,7 @@
 package com.jobela.jobela_api.candidate.entity;
 
 import com.jobela.jobela_api.common.enums.CandidateTargetPosition;
+import com.jobela.jobela_api.common.enums.Currency;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -34,8 +35,9 @@ public class CandidatePreference {
     @Column(name = "desired_salary_max")
     private Integer desiredSalaryMax;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "salary_currency", length = 10)
-    private String salaryCurrency;
+    private Currency salaryCurrency;
 
     @Column(name = "open_to_work", nullable = false)
     @Builder.Default

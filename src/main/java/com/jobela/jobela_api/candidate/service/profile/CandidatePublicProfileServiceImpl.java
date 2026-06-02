@@ -68,7 +68,20 @@ public class CandidatePublicProfileServiceImpl implements CandidatePublicProfile
                 .and(CandidateSpecification.targetPositionEquals(criteria.targetPosition()))
                 .and(CandidateSpecification.languageLevelEquals(criteria.level()))
                 .and(CandidateSpecification.authorizationTypeEquals(criteria.authorizationType()))
-                .and(CandidateSpecification.sponsorshipRequiredEquals(criteria.sponsorshipRequired()));
+                .and(CandidateSpecification.sponsorshipRequiredEquals(criteria.sponsorshipRequired()))
+                .and(CandidateSpecification.minAge(criteria.minAge()))
+                .and(CandidateSpecification.maxAge(criteria.maxAge()))
+                .and(CandidateSpecification.regionEquals(criteria.region()))
+                .and(CandidateSpecification.currentlyStudyingEquals(criteria.currentlyStudying()))
+                .and(CandidateSpecification.highestEducationLevelEquals(criteria.highestEducationLevel()))
+                .and(CandidateSpecification.minYearsOfExperience(criteria.minYearsOfExperience()))
+                .and(CandidateSpecification.educationTypeEquals(criteria.educationType()))
+                .and(CandidateSpecification.fieldOfStudyContains(criteria.fieldOfStudy()))
+                .and(CandidateSpecification.degreeContains(criteria.degree()))
+                .and(CandidateSpecification.desiredSalaryMin(criteria.desiredSalaryMin()))
+                .and(CandidateSpecification.desiredSalaryMax(criteria.desiredSalaryMax()))
+                .and(CandidateSpecification.salaryCurrencyEquals(criteria.salaryCurrency()))
+                .and(CandidateSpecification.availabilityDate(criteria.availabilityDate()));
 
         return candidateRepository.findAll(specification, pageable)
                 .map(candidatePublicProfileMapper::toSummaryResponse);
@@ -94,6 +107,8 @@ public class CandidatePublicProfileServiceImpl implements CandidatePublicProfile
                 candidate.getHeadline(),
                 candidate.getSummary(),
                 candidate.getProfilePhotoUrl(),
+                candidate.getHighestEducationLevel(),
+
 
                 candidate.getCandidatePreference() == null ? null
                         : candidatePreferenceMapper.toResponse(candidate.getCandidatePreference()),

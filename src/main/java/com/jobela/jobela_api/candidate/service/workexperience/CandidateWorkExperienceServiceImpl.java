@@ -8,6 +8,7 @@ import com.jobela.jobela_api.candidate.entity.CandidateWorkExperience;
 import com.jobela.jobela_api.candidate.mapper.CandidateWorkExperienceMapper;
 import com.jobela.jobela_api.candidate.repository.CandidateRepository;
 import com.jobela.jobela_api.candidate.repository.CandidateWorkExperienceRepository;
+import com.jobela.jobela_api.candidate.service.metrics.CandidateProfileMetricsService;
 import com.jobela.jobela_api.common.exception.BadRequestException;
 import com.jobela.jobela_api.common.exception.CandidateNotFoundException;
 import com.jobela.jobela_api.common.exception.CandidateWorkExperienceAlreadyExistsException;
@@ -31,6 +32,7 @@ public class CandidateWorkExperienceServiceImpl implements CandidateWorkExperien
     private final CandidateWorkExperienceRepository candidateWorkExperienceRepository;
     private final CandidateWorkExperienceMapper candidateWorkExperienceMapper;
     private final StringMapperHelper stringMapperHelper;
+    private final CandidateProfileMetricsService candidateProfileMetricsService;
 
     @Override
     public CandidateWorkExperienceResponse createWorkExperience(
@@ -53,6 +55,8 @@ public class CandidateWorkExperienceServiceImpl implements CandidateWorkExperien
         workExperience.setJobTitle(cleanedJobTitle);
 
         var savedWorkExperience = candidateWorkExperienceRepository.save(workExperience);
+
+        candidateProfileMetricsService.recalculateYearsOfExperience(candidateId);
 
         log.info("Work experience successfully created for candidateId={}", candidateId);
 
@@ -128,6 +132,8 @@ public class CandidateWorkExperienceServiceImpl implements CandidateWorkExperien
 
         var updatedWorkExperience = candidateWorkExperienceRepository.save(workExperience);
 
+        candidateProfileMetricsService.recalculateYearsOfExperience(candidateId);
+
         log.info("Work experience successfully updated with id={} for candidateId={}",
                 candidateWorkExperienceId, candidateId);
 
@@ -143,6 +149,8 @@ public class CandidateWorkExperienceServiceImpl implements CandidateWorkExperien
         var workExperience = getWorkExperienceOrThrow(candidateId, candidateWorkExperienceId);
 
         candidateWorkExperienceRepository.delete(workExperience);
+
+        candidateProfileMetricsService.recalculateYearsOfExperience(candidateId);
 
         log.info("Work experience with id={} successfully deleted for candidateId={}", candidateWorkExperienceId, candidateId);
     }
