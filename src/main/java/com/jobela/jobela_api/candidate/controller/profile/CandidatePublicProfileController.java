@@ -59,7 +59,7 @@ public class CandidatePublicProfileController {
             @RequestParam(required = false) Integer desiredSalaryMax,
             @RequestParam(required = false) Currency salaryCurrency,
             @RequestParam(required = false) LocalDate availabilityDate,
-            @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
+            @PageableDefault(size = 20, sort = "candidatePreference.openToWorkSince", direction = Sort.Direction.ASC)
             Pageable pageable
     ) {
 

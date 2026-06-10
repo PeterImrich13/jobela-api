@@ -17,6 +17,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
+
 @Service
 @Transactional
 @Slf4j
@@ -39,6 +41,8 @@ public class CandidatePreferenceServiceImpl implements CandidatePreferenceServic
         var preference = candidatePreferenceMapper.toEntity(request);
 
         preference.setCandidate(candidate);
+
+        initializeOpenToWorkSince(preference);
 
         var savedPreference = candidatePreferenceRepository.save(preference);
 
@@ -75,7 +79,11 @@ public class CandidatePreferenceServiceImpl implements CandidatePreferenceServic
 
         validateSalaryRange(finalDesiredSalaryMin, finalDesiredSalaryMax);
 
+        var previousOpenToWork = preference.getOpenToWork();
+
         candidatePreferenceMapper.updateEntity(request, preference);
+
+        updateOpenToWorkSince(preference, previousOpenToWork, request.openToWork());
 
         var updatedPreference = candidatePreferenceRepository.save(preference);
 
@@ -97,7 +105,6 @@ public class CandidatePreferenceServiceImpl implements CandidatePreferenceServic
                 candidatePreferenceId, candidateId);
     }
 
-
     private Candidate getCandidateOrThrow(Long candidateId) {
         return candidateRepository.findById(candidateId)
                 .orElseThrow(() -> new CandidateNotFoundException("Candidate not found with id " + candidateId));
@@ -116,10 +123,31 @@ public class CandidatePreferenceServiceImpl implements CandidatePreferenceServic
         }
     }
 
-
     private void validateSalaryRange(Integer desiredSalaryMin, Integer desiredSalaryMax) {
         if (desiredSalaryMin != null && desiredSalaryMax != null && desiredSalaryMax < desiredSalaryMin) {
             throw new BadRequestException("Desired salary min cannot be greater than desired salary max");
+        }
+    }
+
+    private void initializeOpenToWorkSince(CandidatePreference preference) {
+        if (Boolean.TRUE.equals(preference.getOpenToWork())) {
+            preference.setOpenToWorkSince(LocalDate.now());
+        }
+    }
+
+    private void updateOpenToWorkSince(CandidatePreference preference,
+                                       Boolean previousOpenToWork,
+                                       Boolean requestedOpenToWork) {
+        if (requestedOpenToWork == null) {
+            return;
+        }
+
+        if (!Boolean.TRUE.equals(previousOpenToWork) && Boolean.TRUE.equals(requestedOpenToWork)) {
+            preference.setOpenToWorkSince(LocalDate.now());
+        }
+
+        if (Boolean.TRUE.equals(previousOpenToWork) && Boolean.FALSE.equals(requestedOpenToWork)) {
+            preference.setOpenToWorkSince(null);
         }
     }
 }

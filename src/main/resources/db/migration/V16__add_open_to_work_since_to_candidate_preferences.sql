@@ -1,0 +1,2 @@
+ALTER TABLE candidate_preferences
+ADD COLUMN open_to_work_since DATE;

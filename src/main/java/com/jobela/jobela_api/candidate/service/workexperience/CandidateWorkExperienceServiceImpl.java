@@ -56,7 +56,7 @@ public class CandidateWorkExperienceServiceImpl implements CandidateWorkExperien
 
         var savedWorkExperience = candidateWorkExperienceRepository.save(workExperience);
 
-        candidateProfileMetricsService.recalculateYearsOfExperience(candidateId);
+        candidateProfileMetricsService.recalculateMetrics(candidateId);
 
         log.info("Work experience successfully created for candidateId={}", candidateId);
 
@@ -132,7 +132,7 @@ public class CandidateWorkExperienceServiceImpl implements CandidateWorkExperien
 
         var updatedWorkExperience = candidateWorkExperienceRepository.save(workExperience);
 
-        candidateProfileMetricsService.recalculateYearsOfExperience(candidateId);
+        candidateProfileMetricsService.recalculateMetrics(candidateId);
 
         log.info("Work experience successfully updated with id={} for candidateId={}",
                 candidateWorkExperienceId, candidateId);
@@ -150,7 +150,7 @@ public class CandidateWorkExperienceServiceImpl implements CandidateWorkExperien
 
         candidateWorkExperienceRepository.delete(workExperience);
 
-        candidateProfileMetricsService.recalculateYearsOfExperience(candidateId);
+        candidateProfileMetricsService.recalculateMetrics(candidateId);
 
         log.info("Work experience with id={} successfully deleted for candidateId={}", candidateWorkExperienceId, candidateId);
     }

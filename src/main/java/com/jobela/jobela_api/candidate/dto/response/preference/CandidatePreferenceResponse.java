@@ -25,6 +25,8 @@ public record CandidatePreferenceResponse(
 
         Boolean relocationPreference,
 
+        LocalDate openToWorkSince,
+
         LocalDateTime createdAt,
 
         LocalDateTime updatedAt

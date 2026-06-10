@@ -10,7 +10,10 @@ public final class CandidatePublicProfileSortFields {
             "firstName",
             "lastName",
             "city",
-            "country"
+            "country",
+            "dateOfBirth",
+            "candidatePreference.openToWorkSince",
+            "candidateProfileMetrics.yearsOfExperience"
     );
 
     private CandidatePublicProfileSortFields() {
