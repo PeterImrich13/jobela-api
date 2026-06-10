@@ -50,6 +50,9 @@ public class CandidatePreference {
     @Builder.Default
     private Boolean relocationPreference = false;
 
+    @Column(name = "open_to_work_since")
+    private LocalDate openToWorkSince;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 

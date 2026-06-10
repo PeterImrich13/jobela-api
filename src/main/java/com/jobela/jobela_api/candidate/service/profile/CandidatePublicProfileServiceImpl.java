@@ -7,6 +7,7 @@ import com.jobela.jobela_api.candidate.entity.Candidate;
 import com.jobela.jobela_api.candidate.mapper.*;
 import com.jobela.jobela_api.candidate.repository.CandidateRepository;
 import com.jobela.jobela_api.candidate.specification.CandidateSpecification;
+import com.jobela.jobela_api.common.exception.BadRequestException;
 import com.jobela.jobela_api.common.exception.CandidateNotFoundException;
 import com.jobela.jobela_api.common.pagination.PaginationUtils;
 import com.jobela.jobela_api.common.sort.CandidatePublicProfileSortFields;
@@ -53,6 +54,8 @@ public class CandidatePublicProfileServiceImpl implements CandidatePublicProfile
     public Page<CandidatePublicProfileSummaryResponse> getAllCandidatePublicProfiles(
             CandidatePublicProfileSearchCriteria criteria, Pageable pageable) {
         log.info("Fetching all visible public candidate profiles with criteria={} and pagination", criteria);
+
+        validateCriteria(criteria);
 
         PaginationUtils.validatePageable(
                 pageable,
@@ -153,6 +156,20 @@ public class CandidatePublicProfileServiceImpl implements CandidatePublicProfile
                         .map(candidateWorkAuthorizationMapper::toResponse)
                         .toList()
         );
+    }
+
+    private void validateCriteria(CandidatePublicProfileSearchCriteria criteria) {
+        if (criteria.minAge() != null && criteria.maxAge() != null && criteria.minAge() > criteria.maxAge()) {
+            throw new BadRequestException("minAge cannot be greater than maxAge");
+        }
+
+        if (criteria.desiredSalaryMin() != null && criteria.desiredSalaryMax() != null
+        && criteria.desiredSalaryMax() < criteria.desiredSalaryMin()) {
+            throw new BadRequestException("desiredSalaryMax cannot be less than desiredSalaryMin");
+        }
+
+        if (criteria.minYearsOfExperience() != null && criteria.minYearsOfExperience() < 0)
+            throw new BadRequestException("minYearsOfExperience cannot be negative");
     }
 }
 

@@ -25,6 +25,12 @@ public class CandidateProfileMetrics {
     @Column(name = "years_of_experience")
     private Integer yearsOfExperience;
 
+    @Column(name = "profile_completeness")
+    private Integer profileCompleteness;
+
+    @Column(name = "last_profile_update_at")
+    private LocalDateTime lastProfileUpdateAt;
+
     @Column(name = "createdAt", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 

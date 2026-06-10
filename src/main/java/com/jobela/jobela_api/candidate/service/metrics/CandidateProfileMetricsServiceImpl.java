@@ -1,5 +1,6 @@
 package com.jobela.jobela_api.candidate.service.metrics;
 
+import com.jobela.jobela_api.candidate.entity.Candidate;
 import com.jobela.jobela_api.candidate.entity.CandidateProfileMetrics;
 import com.jobela.jobela_api.candidate.entity.CandidateWorkExperience;
 import com.jobela.jobela_api.candidate.repository.CandidateProfileMetricsRepository;
@@ -12,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -29,7 +31,7 @@ public class CandidateProfileMetricsServiceImpl implements CandidateProfileMetri
     private final CandidateProfileMetricsRepository candidateProfileMetricsRepository;
 
     @Override
-    public void recalculateYearsOfExperience(Long candidateId) {
+    public void recalculateMetrics(Long candidateId) {
         log.info("Recalculating years of experience for candidateId={}", candidateId);
 
         var candidate = candidateRepository.findById(candidateId)
@@ -41,6 +43,7 @@ public class CandidateProfileMetricsServiceImpl implements CandidateProfileMetri
         var totalMonths = calculateTotalExperienceMonths(experiences);
 
         var yearsOfExperience = totalMonths / 12;
+        var profileCompleteness = calculateProfileCompleteness(candidate);
 
         var metrics = candidateProfileMetricsRepository.findByCandidateId(candidateId)
                 .orElseGet(() -> CandidateProfileMetrics.builder()
@@ -48,8 +51,57 @@ public class CandidateProfileMetricsServiceImpl implements CandidateProfileMetri
                         .build());
 
         metrics.setYearsOfExperience(yearsOfExperience);
+        metrics.setProfileCompleteness(profileCompleteness);
+        metrics.setLastProfileUpdateAt(LocalDateTime.now());
 
         candidateProfileMetricsRepository.save(metrics);
+    }
+
+    private int calculateProfileCompleteness(Candidate candidate) {
+        var score = 0;
+
+        if (hasBasicCandidateData(candidate)) {
+            score += 25;
+        }
+
+        if (candidate.getCandidatePreference() != null) {
+            score += 15;
+        }
+
+        if (candidate.getCandidateWorkExperiences() != null && !candidate.getCandidateWorkExperiences().isEmpty()) {
+            score += 20;
+        }
+
+        if (candidate.getCandidateSkills() != null && !candidate.getCandidateSkills().isEmpty()) {
+            score += 15;
+        }
+
+        if (candidate.getCandidateLanguages() != null && !candidate.getCandidateLanguages().isEmpty()) {
+            score += 10;
+        }
+
+        if (candidate.getCandidateEducations() != null && !candidate.getCandidateEducations().isEmpty()) {
+            score += 10;
+        }
+
+        if (candidate.getCandidateWorkAuthorizations() != null && !candidate.getCandidateWorkAuthorizations().isEmpty()) {
+            score += 5;
+        }
+
+        return score;
+    }
+
+    private boolean hasBasicCandidateData(Candidate candidate) {
+        return hasText(candidate.getFirstName())
+                && hasText(candidate.getLastName())
+                && hasText(candidate.getCity())
+                && hasText (candidate.getCountry())
+                && hasText(candidate.getHeadline())
+                && hasText(candidate.getSummary());
+    }
+
+    private boolean hasText(String value) {
+        return value != null && !value.isBlank();
     }
 
     private int calculateTotalExperienceMonths(List<CandidateWorkExperience> experiences) {
