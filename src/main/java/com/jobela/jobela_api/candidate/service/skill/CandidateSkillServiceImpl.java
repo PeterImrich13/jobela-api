@@ -8,6 +8,7 @@ import com.jobela.jobela_api.candidate.entity.CandidateSkill;
 import com.jobela.jobela_api.candidate.mapper.CandidateSkillMapper;
 import com.jobela.jobela_api.candidate.repository.CandidateRepository;
 import com.jobela.jobela_api.candidate.repository.CandidateSkillRepository;
+import com.jobela.jobela_api.candidate.service.metrics.CandidateProfileMetricsService;
 import com.jobela.jobela_api.common.enums.SkillType;
 import com.jobela.jobela_api.common.exception.CandidateNotFoundException;
 import com.jobela.jobela_api.common.exception.CandidateSkillAlreadyExistsException;
@@ -31,6 +32,7 @@ public class CandidateSkillServiceImpl implements CandidateSkillService {
     private final CandidateSkillMapper candidateSkillMapper;
     private final CandidateRepository candidateRepository;
     private final StringMapperHelper stringMapperHelper;
+    private final CandidateProfileMetricsService candidateProfileMetricsService;
 
     @Override
     public CandidateSkillResponse createSkill(Long candidateId, CreateCandidateSkillRequest request) {
@@ -57,6 +59,8 @@ public class CandidateSkillServiceImpl implements CandidateSkillService {
         validateRequiredFields(skill);
 
         var savedSkill = candidateSkillRepository.save(skill);
+
+        candidateProfileMetricsService.recalculateMetrics(candidateId);
 
         log.info("Candidate skill created successfully with id={} for candidateId={}", savedSkill.getId(), candidateId);
 
@@ -119,6 +123,8 @@ public class CandidateSkillServiceImpl implements CandidateSkillService {
 
          var updatedSkill = candidateSkillRepository.save(skill);
 
+         candidateProfileMetricsService.recalculateMetrics(candidateId);
+
          log.info("Candidate skill updated successfully with id={} for candidateId={}", updatedSkill.getId(), candidateId);
 
          return candidateSkillMapper.toResponse(updatedSkill);
@@ -133,6 +139,9 @@ public class CandidateSkillServiceImpl implements CandidateSkillService {
         var skill = getSkillByIdAndCandidateIdOrThrow(skillId, candidateId);
 
         candidateSkillRepository.delete(skill);
+        candidateSkillRepository.flush();
+
+        candidateProfileMetricsService.recalculateMetrics(candidateId);
 
         log.info("Skill with id={} for candidateId={} successfully deleted", skillId, candidateId);
     }

@@ -9,6 +9,7 @@ import com.jobela.jobela_api.candidate.entity.CandidateLanguage;
 import com.jobela.jobela_api.candidate.mapper.CandidateLanguageMapper;
 import com.jobela.jobela_api.candidate.repository.CandidateLanguageRepository;
 import com.jobela.jobela_api.candidate.repository.CandidateRepository;
+import com.jobela.jobela_api.candidate.service.metrics.CandidateProfileMetricsService;
 import com.jobela.jobela_api.common.exception.BadRequestException;
 import com.jobela.jobela_api.common.exception.CandidateLanguageAlreadyExistsException;
 import com.jobela.jobela_api.common.exception.CandidateLanguageNotFoundException;
@@ -30,6 +31,7 @@ public class CandidateLanguageServiceImpl implements CandidateLanguageService {
     private final CandidateLanguageMapper candidateLanguageMapper;
     private final CandidateRepository candidateRepository;
     private final StringMapperHelper stringMapperHelper;
+    private final CandidateProfileMetricsService candidateProfileMetricsService;
 
     @Override
     public CandidateLanguageResponse createCandidateLanguage(Long candidateId, CreateCandidateLanguageRequest request) {
@@ -53,6 +55,8 @@ public class CandidateLanguageServiceImpl implements CandidateLanguageService {
         validateRequiredFields(language);
 
         var savedLanguage = candidateLanguageRepository.save(language);
+
+        candidateProfileMetricsService.recalculateMetrics(candidateId);
 
         log.info("Candidate language created successfully with id={} for candidateId={}", savedLanguage.getId(), candidateId);
 
@@ -110,9 +114,11 @@ public class CandidateLanguageServiceImpl implements CandidateLanguageService {
         }
         candidateLanguageMapper.updateEntity(request, language);
 
-       validateUpdatedFields(request, language);
+        validateUpdatedFields(request, language);
 
         var updatedLanguage = candidateLanguageRepository.save(language);
+
+        candidateProfileMetricsService.recalculateMetrics(candidateId);
 
         log.info("Candidate language updated successfully with id={} for candidateId={}", updatedLanguage.getId(), candidateId);
 
@@ -128,6 +134,9 @@ public class CandidateLanguageServiceImpl implements CandidateLanguageService {
         var language = getLanguageByIdAndCandidateIdOrThrow(candidateLanguageId, candidateId);
 
         candidateLanguageRepository.delete(language);
+        candidateLanguageRepository.flush();
+
+        candidateProfileMetricsService.recalculateMetrics(candidateId);
 
         log.info("Language with id={} for candidateId={} successfully deleted", candidateLanguageId, candidateId);
 
