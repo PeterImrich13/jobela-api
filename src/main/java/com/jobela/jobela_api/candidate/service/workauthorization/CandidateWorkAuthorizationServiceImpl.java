@@ -8,6 +8,7 @@ import com.jobela.jobela_api.candidate.entity.CandidateWorkAuthorization;
 import com.jobela.jobela_api.candidate.mapper.CandidateWorkAuthorizationMapper;
 import com.jobela.jobela_api.candidate.repository.CandidateRepository;
 import com.jobela.jobela_api.candidate.repository.CandidateWorkAuthorizationRepository;
+import com.jobela.jobela_api.candidate.service.metrics.CandidateProfileMetricsService;
 import com.jobela.jobela_api.common.enums.AuthorizationType;
 import com.jobela.jobela_api.common.exception.BadRequestException;
 import com.jobela.jobela_api.common.exception.CandidateNotFoundException;
@@ -32,6 +33,7 @@ public class CandidateWorkAuthorizationServiceImpl implements CandidateWorkAutho
     private final CandidateWorkAuthorizationRepository candidateWorkAuthorizationRepository;
     private final CandidateWorkAuthorizationMapper candidateWorkAuthorizationMapper;
     private final StringMapperHelper stringMapperHelper;
+    private final CandidateProfileMetricsService candidateProfileMetricsService;
 
     @Override
     public CandidateWorkAuthorizationResponse createWorkAuthorization(
@@ -56,6 +58,8 @@ public class CandidateWorkAuthorizationServiceImpl implements CandidateWorkAutho
         workAuthorization.setCountry(cleanedCountry);
 
         var savedWorkAuthorization = candidateWorkAuthorizationRepository.save(workAuthorization);
+
+        candidateProfileMetricsService.recalculateMetrics(candidateId);
 
         log.info("Work authorization successfully created for candidateId={}", candidateId);
 
@@ -119,6 +123,8 @@ public class CandidateWorkAuthorizationServiceImpl implements CandidateWorkAutho
 
         var updatedWorkAuthorization = candidateWorkAuthorizationRepository.save(workAuthorization);
 
+        candidateProfileMetricsService.recalculateMetrics(candidateId);
+
         log.info("Work authorization successfully updated with id={} for candidateId={}",
                 candidateWorkAuthorizationId, candidateId);
 
@@ -134,6 +140,12 @@ public class CandidateWorkAuthorizationServiceImpl implements CandidateWorkAutho
         var workAuthorization = getWorkAuthorizationOrThrow(candidateId, candidateWorkAuthorizationId);
 
         candidateWorkAuthorizationRepository.delete(workAuthorization);
+        candidateWorkAuthorizationRepository.flush();
+
+        candidateProfileMetricsService.recalculateMetrics(candidateId);
+
+        log.info("Candidate work authorization deleted successfully with id={} for candidateId={}",
+                candidateWorkAuthorizationId, candidateId);
     }
 
 

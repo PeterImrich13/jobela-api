@@ -2,6 +2,7 @@ package com.jobela.jobela_api.candidate.specification;
 
 import com.jobela.jobela_api.candidate.entity.Candidate;
 import com.jobela.jobela_api.common.enums.*;
+import jakarta.persistence.criteria.JoinType;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.time.LocalDate;
@@ -242,12 +243,15 @@ public final class CandidateSpecification {
                 query.distinct(true);
             }
 
-            var educationJoin = root.join("candidateEducations");
+            var educationJoin = root.join("candidateEducations", JoinType.LEFT);
 
-            return criteriaBuilder.equal(
-                    educationJoin.get("currentlyStudying"),
-                    currentlyStudying
-            );
+            if (Boolean.FALSE.equals(currentlyStudying)) {
+                return criteriaBuilder.or(
+                        criteriaBuilder.isFalse(educationJoin.get("currentlyStudying")),
+                        criteriaBuilder.isNull(educationJoin.get("id"))
+                );
+            }
+            return criteriaBuilder.isTrue(educationJoin.get("currentlyStudying"));
         };
     }
 

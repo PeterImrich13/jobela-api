@@ -149,6 +149,7 @@ public class CandidateWorkExperienceServiceImpl implements CandidateWorkExperien
         var workExperience = getWorkExperienceOrThrow(candidateId, candidateWorkExperienceId);
 
         candidateWorkExperienceRepository.delete(workExperience);
+        candidateWorkExperienceRepository.flush();
 
         candidateProfileMetricsService.recalculateMetrics(candidateId);
 

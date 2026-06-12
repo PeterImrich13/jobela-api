@@ -1,6 +1,5 @@
 package com.jobela.jobela_api.candidate.service.education;
 
-
 import com.jobela.jobela_api.candidate.dto.request.education.CreateCandidateEducationRequest;
 import com.jobela.jobela_api.candidate.dto.request.education.UpdateCandidateEducationRequest;
 import com.jobela.jobela_api.candidate.dto.response.education.CandidateEducationResponse;
@@ -8,6 +7,7 @@ import com.jobela.jobela_api.candidate.entity.CandidateEducation;
 import com.jobela.jobela_api.candidate.mapper.CandidateEducationMapper;
 import com.jobela.jobela_api.candidate.repository.CandidateEducationRepository;
 import com.jobela.jobela_api.candidate.repository.CandidateRepository;
+import com.jobela.jobela_api.candidate.service.metrics.CandidateProfileMetricsService;
 import com.jobela.jobela_api.common.exception.BadRequestException;
 import com.jobela.jobela_api.common.exception.CandidateEducationAlreadyExistsException;
 import com.jobela.jobela_api.common.exception.CandidateEducationNotFoundException;
@@ -21,8 +21,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-
-
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -33,6 +31,7 @@ public class CandidateEducationServiceImpl implements CandidateEducationService 
     private final CandidateEducationMapper candidateEducationMapper;
     private final CandidateRepository candidateRepository;
     private final StringMapperHelper stringMapperHelper;
+    private final CandidateProfileMetricsService candidateProfileMetricsService;
 
     @Override
     public CandidateEducationResponse createCandidateEducation(
@@ -65,6 +64,8 @@ public class CandidateEducationServiceImpl implements CandidateEducationService 
         validateEducationDates(education);
 
         var savedEducation = candidateEducationRepository.save(education);
+
+        candidateProfileMetricsService.recalculateMetrics(candidateId);
 
         log.info("Candidate education created successfully with id={} for candidateId={}",
                 savedEducation.getId(), candidateId);
@@ -130,6 +131,8 @@ public class CandidateEducationServiceImpl implements CandidateEducationService 
 
        var updatedEducation = candidateEducationRepository.save(education);
 
+       candidateProfileMetricsService.recalculateMetrics(candidateId);
+
        log.info("Candidate education updated successfully with id={} for candidateId={}",
                updatedEducation.getId(), candidateId);
 
@@ -143,6 +146,9 @@ public class CandidateEducationServiceImpl implements CandidateEducationService 
         var education = getCandidateEducationByIdOrThrow(candidateId, candidateEducationId);
 
         candidateEducationRepository.delete(education);
+        candidateEducationRepository.flush();
+
+        candidateProfileMetricsService.recalculateMetrics(candidateId);
 
         log.info("Candidate education deleted successfully with id={} for candidateId={}", candidateEducationId, candidateId);
     }

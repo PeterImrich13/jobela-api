@@ -8,6 +8,7 @@ import com.jobela.jobela_api.candidate.entity.CandidatePreference;
 import com.jobela.jobela_api.candidate.mapper.CandidatePreferenceMapper;
 import com.jobela.jobela_api.candidate.repository.CandidatePreferenceRepository;
 import com.jobela.jobela_api.candidate.repository.CandidateRepository;
+import com.jobela.jobela_api.candidate.service.metrics.CandidateProfileMetricsService;
 import com.jobela.jobela_api.common.exception.BadRequestException;
 import com.jobela.jobela_api.common.exception.CandidateNotFoundException;
 import com.jobela.jobela_api.common.exception.CandidatePreferenceAlreadyExistsException;
@@ -28,6 +29,7 @@ public class CandidatePreferenceServiceImpl implements CandidatePreferenceServic
     private final CandidateRepository candidateRepository;
     private final CandidatePreferenceRepository candidatePreferenceRepository;
     private final CandidatePreferenceMapper candidatePreferenceMapper;
+    private final CandidateProfileMetricsService candidateProfileMetricsService;
 
     @Override
     public CandidatePreferenceResponse createCandidatePreference(Long candidateId, CreateCandidatePreferenceRequest request) {
@@ -45,6 +47,8 @@ public class CandidatePreferenceServiceImpl implements CandidatePreferenceServic
         initializeOpenToWorkSince(preference);
 
         var savedPreference = candidatePreferenceRepository.save(preference);
+
+        candidateProfileMetricsService.recalculateMetrics(candidateId);
 
         log.info("Candidate preference successfully created for candidateId={}", candidateId);
 
@@ -74,9 +78,6 @@ public class CandidatePreferenceServiceImpl implements CandidatePreferenceServic
         var finalDesiredSalaryMax = request.desiredSalaryMax() != null
                 ? request.desiredSalaryMax() : preference.getDesiredSalaryMax();
 
-        var finalSalaryCurrency = request.salaryCurrency() != null
-                ? request.salaryCurrency() : preference.getSalaryCurrency();
-
         validateSalaryRange(finalDesiredSalaryMin, finalDesiredSalaryMax);
 
         var previousOpenToWork = preference.getOpenToWork();
@@ -86,6 +87,8 @@ public class CandidatePreferenceServiceImpl implements CandidatePreferenceServic
         updateOpenToWorkSince(preference, previousOpenToWork, request.openToWork());
 
         var updatedPreference = candidatePreferenceRepository.save(preference);
+
+        candidateProfileMetricsService.recalculateMetrics(candidateId);
 
         log.info("Candidate preference successfully updated with id={} for candidateId={}",
                 candidatePreferenceId ,candidateId);
@@ -100,6 +103,10 @@ public class CandidatePreferenceServiceImpl implements CandidatePreferenceServic
         var preference = getCandidatePreferenceOrThrow(candidateId, candidatePreferenceId);
 
         candidatePreferenceRepository.delete(preference);
+        candidatePreferenceRepository.flush();
+
+        candidateProfileMetricsService.recalculateMetrics(candidateId);
+
 
         log.info("Candidate preference with id={} for candidateId={} successfully deleted",
                 candidatePreferenceId, candidateId);

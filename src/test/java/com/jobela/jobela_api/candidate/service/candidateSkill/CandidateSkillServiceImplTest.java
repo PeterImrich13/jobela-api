@@ -9,6 +9,7 @@ import com.jobela.jobela_api.candidate.entity.CandidateSkill;
 import com.jobela.jobela_api.candidate.mapper.CandidateSkillMapper;
 import com.jobela.jobela_api.candidate.repository.CandidateRepository;
 import com.jobela.jobela_api.candidate.repository.CandidateSkillRepository;
+import com.jobela.jobela_api.candidate.service.metrics.CandidateProfileMetricsService;
 import com.jobela.jobela_api.candidate.service.skill.CandidateSkillServiceImpl;
 import com.jobela.jobela_api.common.enums.SkillLevel;
 import com.jobela.jobela_api.common.enums.SkillType;
@@ -42,6 +43,9 @@ public class CandidateSkillServiceImplTest {
 
     @Mock
     private StringMapperHelper stringMapperHelper;
+
+    @Mock
+    private CandidateProfileMetricsService candidateProfileMetricsService;
 
     @InjectMocks
     private CandidateSkillServiceImpl candidateSkillService;

@@ -230,7 +230,7 @@ public class CandidateSkillControllerIntegrationTest extends IntegrationTestBase
                         .build()
         );
 
-        var skill = candidateSkillRepository.save(
+        var skill = candidateSkillRepository.saveAndFlush(
                 CandidateSkill.builder()
                         .candidate(candidate)
                         .skillName("Java")
@@ -244,7 +244,7 @@ public class CandidateSkillControllerIntegrationTest extends IntegrationTestBase
                         .header("Authorization", token))
                 .andExpect(status().isNoContent());
 
-        assertThat(candidateSkillRepository.findById(skill.getId())).isEmpty();
+        assertThat(candidateSkillRepository.existsById(skill.getId())).isFalse();
     }
 
     @Test
