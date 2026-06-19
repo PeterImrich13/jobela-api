@@ -1,9 +1,10 @@
-package com.jobela.jobela_api.employer.controller;
+package com.jobela.jobela_api.employer.controller.employer;
 
-import com.jobela.jobela_api.employer.dto.request.CreateEmployerRequest;
-import com.jobela.jobela_api.employer.dto.request.UpdateEmployerRequest;
-import com.jobela.jobela_api.employer.dto.response.EmployerResponse;
-import com.jobela.jobela_api.employer.service.EmployerService;
+import com.jobela.jobela_api.employer.dto.request.employer.CreateEmployerRequest;
+import com.jobela.jobela_api.employer.dto.request.employer.UpdateEmployerRequest;
+import com.jobela.jobela_api.employer.dto.response.employer.EmployerResponse;
+import com.jobela.jobela_api.employer.service.employer.EmployerService;
+import com.jobela.jobela_api.security.util.AuthenticationFacade;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -21,6 +22,7 @@ import org.springframework.web.bind.annotation.*;
 public class EmployerController {
 
     private final EmployerService employerService;
+    private final AuthenticationFacade authenticationFacade;
 
     @PreAuthorize("hasRole('ADMIN') or (hasRole('EMPLOYER') " +
             "and @employerSecurity.isCurrentUser(#userId, authentication))")
@@ -28,6 +30,18 @@ public class EmployerController {
     public ResponseEntity<EmployerResponse> createEmployer(
             @PathVariable Long userId, @Valid @RequestBody CreateEmployerRequest request
             ) {
+        var response = employerService.createEmployer(userId, request);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @PreAuthorize("hasRole('EMPLOYER')")
+    @PostMapping("/me")
+    public ResponseEntity<EmployerResponse> createMyEmployer(
+            @Valid @RequestBody CreateEmployerRequest request
+    ) {
+        var userId = authenticationFacade.getCurrentUserId();
+
         var response = employerService.createEmployer(userId, request);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
@@ -51,6 +65,17 @@ public class EmployerController {
         return ResponseEntity.ok(response);
     }
 
+    @PreAuthorize("hasRole('EMPLOYER')")
+    @GetMapping("/me")
+    public ResponseEntity<EmployerResponse> getMyEmployer() {
+
+        var userId = authenticationFacade.getCurrentUserId();
+
+        var response = employerService.getEmployerByUserId(userId);
+
+        return ResponseEntity.ok(response);
+    }
+
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping
     public ResponseEntity<Page<EmployerResponse>> getAllEmployers(@PageableDefault(
@@ -66,6 +91,21 @@ public class EmployerController {
             @PathVariable Long employerId, @Valid @RequestBody UpdateEmployerRequest request
     ) {
         var response = employerService.updateEmployer(employerId, request);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @PreAuthorize("hasRole('EMPLOYER')")
+    @PatchMapping("/me")
+    public ResponseEntity<EmployerResponse> updateMyEmployer(
+            @Valid @RequestBody UpdateEmployerRequest request
+    ) {
+
+        var userId = authenticationFacade.getCurrentUserId();
+
+        var employer = employerService.getEmployerByUserId(userId);
+
+        var response = employerService.updateEmployer(employer.id(), request);
 
         return ResponseEntity.ok(response);
     }

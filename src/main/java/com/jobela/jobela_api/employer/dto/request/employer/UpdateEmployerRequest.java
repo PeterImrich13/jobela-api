@@ -1,22 +1,17 @@
-package com.jobela.jobela_api.employer.dto.request;
+package com.jobela.jobela_api.employer.dto.request.employer;
 
 import com.jobela.jobela_api.common.enums.Industry;
 import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-public record CreateEmployerRequest(
+public record UpdateEmployerRequest(
 
-        @NotBlank(message = "Company name cannot be blank")
         @Size(max = 255, message = "Company name cannot be longer than 255 characters")
         String companyName,
 
-        @NotBlank(message = "Company description cannot be blank")
         @Size(max = 3000, message = "Company description cannot be longer than 3000 characters")
         String companyDescription,
 
-        @NotNull(message = "Industry cannot be null")
         Industry industry,
 
         @Size(max = 100, message = "Website cannot be longer than 100 characters")
@@ -32,6 +27,9 @@ public record CreateEmployerRequest(
         @Size(max = 100, message = "City cannot be longer than 100 characters")
         String city,
 
+        @Size(max = 100, message = "Region cannot be longer than 100 characters")
+        String region,
+
         @Size(max = 100, message = "Country cannot be longer than 100 characters")
         String country,
 
@@ -41,7 +39,11 @@ public record CreateEmployerRequest(
         @Size(max = 10, message = "Street number cannot be longer than 10 characters")
         String streetNumber,
 
-        @Size(max = 500, message = "Profile photo cannot be longer than 500 characters")
-        String profilePhoto
-        ) {
+        @Size(max = 500, message = "Logo url cannot be longer than 500 characters")
+        String logoUrl,
+
+        Boolean profileVisible,
+
+        Boolean hiring
+) {
 }

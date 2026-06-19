@@ -1,8 +1,8 @@
-package com.jobela.jobela_api.employer.service;
+package com.jobela.jobela_api.employer.service.employer;
 
-import com.jobela.jobela_api.employer.dto.request.CreateEmployerRequest;
-import com.jobela.jobela_api.employer.dto.request.UpdateEmployerRequest;
-import com.jobela.jobela_api.employer.dto.response.EmployerResponse;
+import com.jobela.jobela_api.employer.dto.request.employer.CreateEmployerRequest;
+import com.jobela.jobela_api.employer.dto.request.employer.UpdateEmployerRequest;
+import com.jobela.jobela_api.employer.dto.response.employer.EmployerResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 

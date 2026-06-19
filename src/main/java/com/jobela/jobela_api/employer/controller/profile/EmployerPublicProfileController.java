@@ -1,5 +1,7 @@
 package com.jobela.jobela_api.employer.controller.profile;
 
+import com.jobela.jobela_api.common.enums.Industry;
+import com.jobela.jobela_api.employer.dto.request.profile.EmployerPublicProfileSearchCriteria;
 import com.jobela.jobela_api.employer.dto.response.profile.EmployerPublicProfileResponse;
 import com.jobela.jobela_api.employer.service.profile.EmployerPublicProfileService;
 import lombok.RequiredArgsConstructor;
@@ -9,10 +11,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/employers/public")
@@ -34,10 +33,22 @@ public class EmployerPublicProfileController {
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'CANDIDATE')")
     public ResponseEntity<Page<EmployerPublicProfileResponse>> getAllEmployerPublicProfiles(
+            @RequestParam(required = false) String search,
+            @RequestParam(required = false) String companyName,
+            @RequestParam(required = false) String country,
+            @RequestParam(required = false) String region,
+            @RequestParam(required = false) String city,
+            @RequestParam(required = false) Industry industry,
+            @RequestParam(required = false) Boolean verified,
+            @RequestParam(required = false) Boolean hiring,
             @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
             Pageable pageable
     ) {
-        var response = employerPublicProfileService.getAllEmployerPublicProfiles(pageable);
+
+        var criteria = new EmployerPublicProfileSearchCriteria(
+                search, companyName, country, region, city, industry, verified, hiring
+        );
+        var response = employerPublicProfileService.getAllEmployerPublicProfiles(criteria, pageable);
 
         return ResponseEntity.ok(response);
     }

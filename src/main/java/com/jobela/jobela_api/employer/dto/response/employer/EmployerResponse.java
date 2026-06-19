@@ -1,4 +1,4 @@
-package com.jobela.jobela_api.employer.dto.response;
+package com.jobela.jobela_api.employer.dto.response.employer;
 
 import com.jobela.jobela_api.common.enums.Industry;
 import java.time.LocalDateTime;
@@ -23,17 +23,21 @@ public record EmployerResponse(
 
         String city,
 
+        String region,
+
         String country,
 
         String street,
 
         String streetNumber,
 
-        String profilePhoto,
+        String logoUrl,
 
         boolean verified,
 
-        Boolean profileVisible,
+        boolean profileVisible,
+
+        boolean hiring,
 
         LocalDateTime createdAt,
 

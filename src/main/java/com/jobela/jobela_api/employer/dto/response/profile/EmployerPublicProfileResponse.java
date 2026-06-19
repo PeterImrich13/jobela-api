@@ -11,10 +11,12 @@ public record EmployerPublicProfileResponse(
         String phone,
         String contactEmail,
         String city,
+        String region,
         String country,
         String street,
         String streetNumber,
-        String profilePhoto,
-        boolean verified
+        String logoUrl,
+        boolean verified,
+        boolean hiring
 ) {
 }

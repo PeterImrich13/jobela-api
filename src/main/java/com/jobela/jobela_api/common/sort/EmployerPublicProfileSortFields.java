@@ -6,8 +6,13 @@ public final class EmployerPublicProfileSortFields {
 
     public static final Set<String> ALLOWED = Set.of(
             "companyName",
+            "industry",
             "city",
-            "country"
+            "region",
+            "country",
+            "verified",
+            "hiring",
+            "createdAt"
     );
 
     private EmployerPublicProfileSortFields() {
