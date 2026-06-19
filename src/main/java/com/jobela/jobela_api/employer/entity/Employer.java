@@ -47,6 +47,9 @@ public class Employer {
     private String city;
 
     @Column(length = 100)
+    private String region;
+
+    @Column(length = 100)
     private String country;
 
     @Column(length = 100)
@@ -55,16 +58,20 @@ public class Employer {
     @Column(name = "street_number", length = 10)
     private String streetNumber;
 
-    @Column(name = "profile_photo", length = 500)
-    private String profilePhoto;
+    @Column(name = "logo_url", length = 500)
+    private String logoUrl;
 
     @Column(name = "profile_visible", nullable = false)
     @Builder.Default
     private boolean profileVisible = true;
 
-    @Column
+    @Column(name = "verified", nullable = false)
     @Builder.Default
     private boolean verified = false;
+
+    @Column(name = "hiring", nullable = false)
+    @Builder.Default
+    private boolean hiring = false;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;

@@ -1,0 +1,8 @@
+ALTER TABLE employers
+ADD COLUMN region VARCHAR(100);
+
+ALTER TABLE employers
+RENAME COLUMN profile_photo TO logo_url;
+
+ALTER TABLE employers
+ADD COLUMN hiring BOOLEAN NOT NULL DEFAULT FALSE;

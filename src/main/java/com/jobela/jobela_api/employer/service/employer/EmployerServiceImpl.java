@@ -1,4 +1,4 @@
-package com.jobela.jobela_api.employer.service;
+package com.jobela.jobela_api.employer.service.employer;
 
 import com.jobela.jobela_api.common.exception.BadRequestException;
 import com.jobela.jobela_api.common.exception.EmployerAlreadyExistsException;
@@ -6,9 +6,9 @@ import com.jobela.jobela_api.common.exception.EmployerNotFoundException;
 import com.jobela.jobela_api.common.exception.UserNotFoundException;
 import com.jobela.jobela_api.common.pagination.PaginationUtils;
 import com.jobela.jobela_api.common.sort.EmployerSortFields;
-import com.jobela.jobela_api.employer.dto.request.CreateEmployerRequest;
-import com.jobela.jobela_api.employer.dto.request.UpdateEmployerRequest;
-import com.jobela.jobela_api.employer.dto.response.EmployerResponse;
+import com.jobela.jobela_api.employer.dto.request.employer.CreateEmployerRequest;
+import com.jobela.jobela_api.employer.dto.request.employer.UpdateEmployerRequest;
+import com.jobela.jobela_api.employer.dto.response.employer.EmployerResponse;
 import com.jobela.jobela_api.employer.entity.Employer;
 import com.jobela.jobela_api.employer.mapper.EmployerMapper;
 import com.jobela.jobela_api.employer.repository.EmployerRepository;
